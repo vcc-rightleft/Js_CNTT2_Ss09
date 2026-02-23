@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator Menu</title>
+  </head>
+  <body>
+    <script>
+      function calculate(choice, a, b) {
+        switch (choice) {
+          case 1:
+            return `${a} + ${b} = ${a + b}`;
+          case 2:
+            return `${a} - ${b} = ${a - b}`;
+          case 3:
+            return `${a} * ${b} = ${a * b}`;
+          case 4:
+            if (b === 0) {
+              return "Lỗi: Không thể chia cho 0";
+            }
+            return `${a} / ${b} = ${a / b}`;
+          default:
+            return "Lỗi không xác định";
+        }
+      }
+      while (true) {
+        let choice = +prompt(
+          "--- MENU TÍNH TOÁN ---\n" +
+            "1. Cộng hai số\n" +
+            "2. Trừ hai số\n" +
+            "3. Nhân hai số\n" +
+            "4. Chia hai số\n" +
+            "5. Thoát\n" +
+            "Nhập lựa chọn của bạn (1-5):",
+        );
+        if (choice === 5) {
+          alert("Cảm ơn bạn đã sử dụng chương trình. Tạm biệt!");
+          break;
+        }
+        if (choice >= 1 && choice <= 4) {
+          let num1 = +prompt("Nhập số thứ nhất:");
+          let num2 = +prompt("Nhập số thứ hai:");
+
+          if (isNaN(num1) || isNaN(num2)) {
+            alert("Vui lòng nhập số hợp lệ!");
+          } else {
+            let result = calculate(choice, num1, num2);
+            alert("Kết quả: " + result);
+          }
+        } else {
+          alert("Lựa chọn không hợp lệ. Vui lòng nhập số từ 1 đến 5.");
+        }
+      }
+    </script>
+  </body>
+</html>
